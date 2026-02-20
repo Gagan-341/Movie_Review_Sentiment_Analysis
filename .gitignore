@@ -1,0 +1,9 @@
+ada_sentiment_model.joblib
+IMDB Dataset.csv
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+venv/
+.DS_Store
