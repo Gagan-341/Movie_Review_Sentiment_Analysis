@@ -9,8 +9,8 @@ This project builds a sentiment analysis model trained on the IMDB dataset to cl
 ## Features
 
 - **Sentiment Classification**: Classify movie reviews as positive or negative
-- **Deep Learning**: Uses neural networks for text classification
-- **Web Interface**: Flask-based web application for easy interaction
+- **Machine Learning**: Uses AdaBoost with TF-IDF for text classification
+- **Web Interface**: Streamlit web application for easy interaction
 - **Model Persistence**: Pre-trained model saved as joblib file for quick loading
 
 ## Dataset
@@ -41,12 +41,13 @@ pip install -r requirements.txt
 ```
 
 Key libraries:
-- TensorFlow/Keras
-- scikit-learn
+- scikit-learn (AdaBoost, TF-IDF, pipeline)
 - pandas
 - numpy
-- Flask
-- nltk
+- Streamlit
+- joblib
+- wordcloud
+- matplotlib
 
 ## Usage
 
@@ -59,25 +60,25 @@ python train_model.py
 ### 2. Run Web Application
 
 ```bash
-python app.py
+streamlit run app.py
 ```
 
-Then open `http://localhost:5000` in your browser to access the sentiment analysis interface.
+The app will open in your browser automatically. Streamlit defaults to `http://localhost:8501`.
 
 Or use the alternative interface:
 
 ```bash
-python app2.py
+streamlit run app2.py
 ```
 
 ## Model Training
 
 The model was trained on processed IMDB reviews with:
-- Text preprocessing (tokenization, lowercase conversion)
-- Word embeddings
-- Neural network architecture with dropout regularization
-- Binary cross-entropy loss function
-- Adam optimizer
+- Text preprocessing (tokenization, lowercase conversion, URL/HTML removal)
+- TF-IDF feature extraction (unigrams + bigrams)
+- AdaBoost ensemble classifier
+- Decision tree base estimators
+- Stratified train-test split (80-20)
 
 ## Results
 
@@ -86,16 +87,15 @@ The model was trained on processed IMDB reviews with:
 
 ## How to Use the Web App
 
-1. Run the Flask application
-2. Enter a movie review text
-3. Click "Analyze Sentiment" button
-4. View prediction (Positive/Negative) with confidence score
+1. Run the Streamlit application (streamlit run app.py)
+2. Enter or paste a movie review text
+3. Click "Predict Sentiment" button
+4. View prediction (Positive/Negative) with confidence score and probability breakdown
 
-## Files Not Included
+## Model & Data Files
 
-The following large files are excluded from the repository (see `.gitignore`):
-- `ada_sentiment_model.joblib` - Download from repository releases
-- `IMDB Dataset.csv` - Large dataset file
+- `ada_sentiment_model.joblib` - Pre-trained AdaBoost model (included)
+- `IMDB Dataset.csv` - Full 50k review dataset (optional for training with app2.py)
 
 ## License
 
